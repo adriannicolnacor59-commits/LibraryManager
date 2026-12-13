@@ -8,10 +8,14 @@ public abstract class LibraryItem {
     private int year;
 
     public LibraryItem(int id, String title, int year) {
-        this.id = id;
-        setTitle(title);
-        setYear(year);
+    if (id <= 0) {
+        throw new IllegalArgumentException("ID must be greater than zero.");
     }
+
+    this.id = id;
+    setTitle(title);
+    setYear(year);
+}
 
     public int getId() {
         return id;
