@@ -19,11 +19,27 @@ public class Library {
             if (existing.getId() == item.getId()) {
                 throw new IllegalArgumentException("Duplicate item ID.");
             }
+
+            if (existing instanceof Book && item instanceof Book) {
+                Book existingBook = (Book) existing;
+                Book newBook = (Book) item;
+
+                boolean sameTitle = existingBook.getTitle().trim()
+                        .equalsIgnoreCase(newBook.getTitle().trim());
+
+                boolean sameAuthor = existingBook.getAuthor().trim()
+                        .equalsIgnoreCase(newBook.getAuthor().trim());
+
+                if (sameTitle && sameAuthor) {
+                    throw new IllegalArgumentException(
+                            "This book is already in the library."
+                    );
+                }
+            }
         }
 
         items.add(item);
     }
-
     public void removeItem(int id) {
         items.removeIf(item -> item.getId() == id);
     }
