@@ -282,10 +282,21 @@ public class MainFrame extends JFrame {
                 this, "Enter the borrower's name:"
         );
 
-        if (name == null) return;
+        iif (name == null) return;
 
-        try {
-            borrowable.borrow(name);
+name = name.trim();
+
+if (name == null) return;
+
+name = name.trim();
+
+if (name.isEmpty()) {
+    showError("Borrower's name cannot be empty.");
+    return;
+}
+
+try {
+    borrowable.borrow(name);
             refreshTable(library.getAll());
 
             JOptionPane.showMessageDialog(this, "Book borrowed successfully!");
